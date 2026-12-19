@@ -160,7 +160,6 @@ export function TradeEnquiryWorkspace({
   const [submitting, setSubmitting] = React.useState(false)
   const [submitMeta, setSubmitMeta] = React.useState<{
     savedToDb: boolean
-    emailSent: boolean
   } | null>(null)
   const [submittedRef, setSubmittedRef] = React.useState<string | null>(null)
   const [copied, setCopied] = React.useState(false)
@@ -282,11 +281,9 @@ export function TradeEnquiryWorkspace({
       if (res.ok) {
         const data = (await res.json()) as {
           savedToDb?: boolean
-          emailSent?: boolean
         }
         setSubmitMeta({
           savedToDb: Boolean(data.savedToDb),
-          emailSent: Boolean(data.emailSent),
         })
       } else {
         setSubmitMeta(null)
@@ -460,11 +457,9 @@ export function TradeEnquiryWorkspace({
                   </AlertTitle>
                   <AlertDescription>
                     Registered Supplier: {companyName} · {fullAddress}.
-                    {submitMeta?.emailSent
-                      ? " Your enquiry has been recorded and forwarded to our trade desk."
-                      : submitMeta?.savedToDb
-                        ? " Saved securely to our trade desk system."
-                        : ""}
+                    {submitMeta?.savedToDb
+                      ? " Saved securely to our trade desk portal for review."
+                      : ""}
                   </AlertDescription>
                 </Alert>
 
