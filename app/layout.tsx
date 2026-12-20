@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { DM_Sans, Fraunces, JetBrains_Mono } from "next/font/google"
 
+import { SiteChrome } from "@/components/layout/site-chrome"
 import { SiteFooter } from "@/components/layout/site-footer"
 import { SiteHeader } from "@/components/layout/site-header"
 import { ThemeProvider } from "@/components/theme-provider"
@@ -72,9 +73,12 @@ export default async function RootLayout({
     >
       <body className="flex min-h-svh flex-col bg-background text-foreground selection:bg-harvest/30 selection:text-foreground">
         <ThemeProvider defaultTheme="light">
-          <SiteHeader settings={settings} pages={pages} />
-          <div className="flex-1">{children}</div>
-          <SiteFooter settings={settings} pages={pages} />
+          <SiteChrome
+            header={<SiteHeader settings={settings} pages={pages} />}
+            footer={<SiteFooter settings={settings} pages={pages} />}
+          >
+            {children}
+          </SiteChrome>
         </ThemeProvider>
       </body>
     </html>
